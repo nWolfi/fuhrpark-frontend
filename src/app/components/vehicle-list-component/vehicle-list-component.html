@@ -1,0 +1,15 @@
+@if (vehicles$ | async; as vehicles) { @for (vehicle of vehicles; track $index)
+{
+<div class="vehicle-container">
+  <div class="vehicle-data">
+    <p>Kennzeichen {{ vehicle.license_plate }}</p>
+    <p>
+      Tank {{ vehicle.fuel_level }} / {{ vehicle.fuel_capacity }}
+      {{ vehicle.fuel_type }}
+    </p>
+    <p>Gefahrene KM{{ vehicle.odometer }}</p>
+    <p>Gesäubert {{ vehicle.cleaned }}</p>
+    <p>In Benutzung {{ vehicle.is_in_usage }}</p>
+  </div>
+</div>
+} }
