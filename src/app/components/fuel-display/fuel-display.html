@@ -1,0 +1,20 @@
+<div class="flex justify-center items-center">
+  <div>
+    <mat-icon
+      fontIcon="local_gas_station"
+      style="font-size: 50px; width: 50px; height: 50px"
+    ></mat-icon>
+  </div>
+
+  <div class="h-6 w-full bg-gray-300 rounded">
+    <div
+      class="h-6 bg-green-600 rounded text-center"
+      [style.width.%]="fuelPercentage()"
+    >
+      <p>{{ fuelLevel() }}L</p>
+    </div>
+  </div>
+  <div class="pl-3">
+    <p>{{ fuelCapacity() }}L</p>
+  </div>
+</div>

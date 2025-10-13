@@ -1,20 +1,63 @@
 @if (vehicles$ | async; as vehicles) { @for (vehicle of vehicles; track $index)
 {
+<div class="pl-5 pr-5">
+  <br />
+  <!--vehicle container-->
+  <div
+    class="border-2 border-black rounded-xl shadow-2xl p-5"
+    [ngClass]="vehicle.is_in_usage ? 'bg-gray-400' : 'bg-white'"
+  >
+    <!--license plate-->
+    <div class="flex justify-center">
+      <p
+        class="font-bold tracking-widest uppercase text-black text-xl border-3 rounded-lg bg-gray-200 text-center w-[10rem]"
+      >
+        {{ vehicle.license_plate }}
+      </p>
+    </div>
 
-<div class="bg-black border-2 border-amber-100">
-  <div>
-    <p>
-      ------------------------------------------------------------------------------------------------
-    </p>
-    <p class="text-green-500">Kennzeichen {{ vehicle.license_plate }}</p>
-    <p>
-      Tank {{ vehicle.fuel_level }} / {{ vehicle.fuel_capacity }}
-      {{ vehicle.fuel_type }}
-    </p>
-    <p>Gefahrene KM{{ vehicle.odometer }}</p>
-    <p>Gesäubert {{ vehicle.cleaned }}</p>
-    <p>In Benutzung {{ vehicle.is_in_usage }}</p>
+    <!--vehicle picture-->
+    <div class="flex">
+      <div class="w-[10rem] flex justify-center items-center">
+        <mat-icon
+          fontIcon="directions_car"
+          style="color: black; font-size: 5rem; height: 100%; width: 50%"
+        ></mat-icon>
+      </div>
+
+      <!--vehicle data-->
+      <div class="w-full">
+        <div class="flex justify-between">
+          <div class="w-[20%] flex justify-center items-center">
+            <p [ngStyle]="{ color: vehicle.is_in_usage ? 'red' : 'green' }">
+              {{
+                vehicle.is_in_usage ? "vehicle is in usage" : "ready to drive"
+              }}
+            </p>
+
+            <p>Gefahrene KM{{ vehicle.odometer }}</p>
+          </div>
+
+          <!--cleaned display-->
+          <div
+            class="w-[20%] flex justify-center items-center"
+            [ngStyle]="{ color: vehicle.cleaned ? 'green' : 'red' }"
+          >
+            <p>{{ vehicle.cleaned ? "cleaned" : "not cleaned" }}</p>
+            <mat-icon
+              fontIcon="local_car_wash"
+              style="font-size: 50px; height: 50px; width: 50px"
+            ></mat-icon>
+          </div>
+        </div>
+
+        <!--fuel display-->
+        <app-fuel-display
+          [fuelCapacity]="vehicle.fuel_capacity"
+          [fuelLevel]="vehicle.fuel_level"
+        ></app-fuel-display>
+      </div>
+    </div>
   </div>
 </div>
 } }
-<h1 class="text-3xl font-bold underline">Hello world!</h1>
