@@ -1,0 +1,61 @@
+<div class="p-5">
+  @if (vehicle$ | async; as vehicle) {
+  <app-vehicle-component [vehicle]="vehicle"></app-vehicle-component>
+  }
+
+  <br />
+
+  <div
+    class="border-2 border-black rounded-xl shadow-2xl p-5 grid grid-cols-4 grid-rows-4"
+  >
+    <!--headline-->
+    <div class="col-span-4 flex justify-center items-center pb-5">
+      <p class="text-xl">Plan your Trip</p>
+    </div>
+
+    <!--driver icon-->
+    <div class="col-start-1 flex justify-center items-center">
+      <mat-icon
+        fontIcon="person_check"
+        style="font-size: 40px; height: 50px; width: 50px; color: black"
+      ></mat-icon>
+    </div>
+
+    <!--driver input-->
+    <div class="col-start-2 col-span-2 flex justify-center items-center">
+      <input
+        type="text"
+        placeholder="Driver Acronym"
+        class="h-10 border-2 border-black rounded-lg w-full"
+      />
+    </div>
+
+    <!--start location icon-->
+    <div class="col-start-1 flex justify-center items-center">
+      <mat-icon
+        fontIcon="add_location_alt"
+        style="font-size: 40px; height: 50px; width: 50px; color: black"
+      ></mat-icon>
+    </div>
+
+    <!--start location input-->
+    <div class="col-start-2 col-span-2 flex justify-center items-center">
+      <input
+        type="text"
+        placeholder="Start Location"
+        class="h-10 border-2 border-black rounded-lg w-full"
+      />
+    </div>
+
+    <!--start trip button-->
+    <div class="col-start-2 col-span-2 pt-5">
+      <button
+        class="h-full w-full rounded-xl bg-green-500 border-2 border-black"
+      >
+        Start trip
+      </button>
+    </div>
+
+    <div></div>
+  </div>
+</div>
