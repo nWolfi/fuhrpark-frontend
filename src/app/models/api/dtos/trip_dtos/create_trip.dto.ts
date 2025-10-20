@@ -7,7 +7,7 @@ export interface CreateTripDto {
 
   start_location_id: string;
 
-  finish_location_id: string;
+  finish_location_id?: string;
 
   start_time: Date;
 

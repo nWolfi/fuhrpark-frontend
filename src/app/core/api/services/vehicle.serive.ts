@@ -34,7 +34,9 @@ export class VehicleService {
     return this.apiAdapter.get<Vehicle[]>(API_ROUTES.VEHICLES);
   }
 
-  getVehicleById() {}
+  getVehicleById(vehicleId: string) {
+    return this.apiAdapter.get<Vehicle>(`${API_ROUTES.VEHICLES}/${vehicleId}`);
+  }
 
   deleteVehicle() {}
 }

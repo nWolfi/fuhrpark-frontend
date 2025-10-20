@@ -1,10 +1,11 @@
 <div class="p-5">
-  @if (vehicle$ | async; as vehicle) {
+  @if (vehicle) {
   <app-vehicle-component [vehicle]="vehicle"></app-vehicle-component>
   }
 
   <br />
-
+  <!--start trip input-->
+  @if(!isTripStarted) {
   <div
     class="border-2 border-black rounded-xl shadow-2xl p-5 grid grid-cols-4 grid-rows-4"
   >
@@ -24,6 +25,7 @@
     <!--driver input-->
     <div class="col-start-2 col-span-2 flex justify-center items-center">
       <input
+        [(ngModel)]="driverInput"
         type="text"
         placeholder="Driver Acronym"
         class="h-10 border-2 border-black rounded-lg w-full"
@@ -41,6 +43,7 @@
     <!--start location input-->
     <div class="col-start-2 col-span-2 flex justify-center items-center">
       <input
+        [(ngModel)]="startLocationInput"
         type="text"
         placeholder="Start Location"
         class="h-10 border-2 border-black rounded-lg w-full"
@@ -50,12 +53,249 @@
     <!--start trip button-->
     <div class="col-start-2 col-span-2 pt-5">
       <button
+        (click)="startTripButtonClicked()"
         class="h-full w-full rounded-xl bg-green-500 border-2 border-black"
       >
         Start trip
       </button>
     </div>
-
-    <div></div>
   </div>
+  } @else { @if (vehicleCares) { @for (vehicleCare of vehicleCares; track
+  $index) {
+  <div class="border-2 border-black rounded-xl shadow-2xl p-5">
+    <div class="flex justify-around items-center">
+      <div class="flex flex-col items-center justify-center">
+        <label>Refilled Liters: </label>
+        @if (vehicleCare.refueled_liters > 0) {
+        <p class="text-xl">{{ vehicleCare.refueled_liters }}</p>
+        }@else {
+        <div class="flex justify-center items-center">
+          <mat-icon
+            fontIcon="cancel"
+            style="font-size: 25px; width: 25px; height: 25px; color: green"
+          ></mat-icon>
+        </div>
+        }
+      </div>
+      <div class="flex flex-col items-center justify-center">
+        <label>Refill cost: </label>
+        @if (vehicleCare.fuel_cost > 0) {
+        <p class="text-xl">{{ vehicleCare.fuel_cost }}</p>
+        }@else {
+        <div class="flex justify-center items-center">
+          <mat-icon
+            fontIcon="cancel"
+            style="font-size: 25px; width: 25px; height: 25px; color: green"
+          ></mat-icon>
+        </div>
+        }
+      </div>
+      <div class="flex flex-col items-center justify-center">
+        <label>Carwash cost: </label>
+        @if (vehicleCare.car_wash_cost > 0) {
+        <p class="text-xl">{{ vehicleCare.car_wash_cost }}</p>
+        }@else {
+        <div class="flex justify-center items-center">
+          <mat-icon
+            fontIcon="cancel"
+            style="font-size: 25px; width: 25px; height: 25px; color: green"
+          ></mat-icon>
+        </div>
+        }
+      </div>
+    </div>
+    <div class="flex justify-center items-center pt-5">
+      <button
+        (click)="deleteVehilceCare($index)"
+        class="w-[50%] h-[30px] rounded-xl bg-red-500 border-2 border-black"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+  <br />
+  } }
+
+  <!--started trip-->
+  <div class="border-2 border-black rounded-xl shadow-2xl p-5">
+    @if (!isGasStationAcitaved) {
+    <!--vehilce care-->
+    <div class="grid grid-cols-4">
+      <mat-icon
+        class="col-start-1 col-span-1"
+        fontIcon="local_gas_station"
+        style="font-size: 50px; width: 50px; height: 50px"
+      ></mat-icon>
+      <div class="col-start-2 col-span-2 flex items-center justify-center">
+        <button
+          (click)="gasStationCklicked()"
+          class="w-full h-[30px] rounded-xl bg-green-500 border-2 border-black"
+        >
+          Gas station
+        </button>
+      </div>
+    </div>
+    }@else {
+    <!--vehilce care clicked-->
+    <div class="grid grid-cols-4 gap-4">
+      <!--refilled icon-->
+      <div class="col-start-1 col-span-1 flex items-center justify-center">
+        <mat-icon
+          fontIcon="oil_barrel"
+          style="font-size: 50px; height: 50px; width: 50px; color: black"
+        >
+        </mat-icon>
+      </div>
+
+      <!--refilled gas input-->
+      <div class="col-start-2 col-span-3 flex justify-center items-center">
+        <div class="flex justify-around">
+          <div class="flex items-center flex-col">
+            <label>Refilled Liter Gas</label>
+            <input
+              type="range"
+              min="0"
+              max="{{ vehicle.fuel_capacity }}"
+              [(ngModel)]="refilledLiterInput"
+              class="w-full accent-green-600"
+            />
+          </div>
+          <div class="w-[20%] flex justify-center items-center">
+            <input
+              [(ngModel)]="refilledLiterInput"
+              type="number"
+              placeholder="Refilled liters"
+              class="h-10 border-2 border-black rounded-lg w-full"
+            />
+            <label>&nbsp;L</label>
+          </div>
+        </div>
+      </div>
+
+      <!--refilled cost icon-->
+      <div class="col-start-1 col-span-1 flex items-center justify-center">
+        <mat-icon
+          fontIcon="euro_symbol"
+          style="font-size: 50px; height: 50px; width: 50px; color: black"
+        >
+        </mat-icon>
+      </div>
+
+      <!--refill cost input-->
+      <div class="col-start-2 col-span-3 flex justify-center items-center">
+        <div class="flex justify-around">
+          <div class="flex items-center flex-col">
+            <label>Refill Cost</label>
+            <input
+              type="range"
+              min="0"
+              max="200"
+              [(ngModel)]="refillCostInput"
+              class="w-full accent-green-600"
+            />
+          </div>
+          <div class="w-[20%] flex justify-center items-center">
+            <input
+              [(ngModel)]="refillCostInput"
+              type="number"
+              placeholder="Refilled liters"
+              class="h-10 border-2 border-black rounded-lg w-full"
+            />
+            <label>&nbsp;€</label>
+          </div>
+        </div>
+      </div>
+
+      <!--carwash cost icon-->
+      <div class="col-start-1 col-span-1 flex items-center justify-center">
+        <mat-icon
+          fontIcon="local_car_wash"
+          style="font-size: 50px; height: 50px; width: 50px; color: black"
+        >
+        </mat-icon>
+      </div>
+
+      <!--carwash cost-->
+      <div class="col-start-2 col-span-3 flex justify-center items-center">
+        <div class="flex justify-around">
+          <div class="flex items-center flex-col">
+            <label>Carwash Cost</label>
+            <input
+              type="range"
+              min="0"
+              max="200"
+              [(ngModel)]="carwashCostInput"
+              class="w-full accent-green-600"
+            />
+          </div>
+          <div class="w-[20%] flex justify-center items-center">
+            <input
+              [(ngModel)]="carwashCostInput"
+              type="number"
+              placeholder="Refilled liters"
+              class="h-10 border-2 border-black rounded-lg w-full"
+            />
+            <label>&nbsp;€</label>
+          </div>
+        </div>
+      </div>
+      <!--vehilce care clicked buttons-->
+      <div class="col-start-1 col-span-4 flex justify-between">
+        <button
+          (click)="gasStationCklicked()"
+          class="w-[40%] h-[30px] rounded-xl bg-red-500 border-2 border-black"
+        >
+          Cancle
+        </button>
+        <button
+          (click)="gasStationConfirmCklicked()"
+          class="w-[40%] h-[30px] rounded-xl bg-green-500 border-2 border-black"
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+
+  <br />
+
+  <div class="border-2 border-black rounded-xl shadow-2xl p-5">
+    <div class="flex justify-center">
+      <mat-icon
+        fontIcon="airport_shuttle"
+        style="font-size: 60px; height: 60px; width: 60px; color: black"
+      ></mat-icon>
+    </div>
+
+    <div class="grid grid-cols-4 grid-rows-2">
+      <!--finish location icon-->
+      <div class="col-start-1 flex justify-center items-center">
+        <mat-icon
+          fontIcon="add_location_alt"
+          style="font-size: 40px; height: 50px; width: 50px; color: black"
+        ></mat-icon>
+      </div>
+
+      <!--finish location input-->
+      <div class="col-start-2 col-span-2 flex justify-center items-center">
+        <input
+          [(ngModel)]="finishLocationInput"
+          type="text"
+          placeholder="finish Location"
+          class="h-10 border-2 border-black rounded-lg w-full"
+        />
+      </div>
+
+      <div class="col-start-2 col-span-2 flex items-end">
+        <button
+          (click)="finishTripButtonClicked()"
+          class="w-full h-[30px] rounded-xl bg-green-500 border-2 border-black"
+        >
+          finish trip
+        </button>
+      </div>
+    </div>
+  </div>
+  }
 </div>

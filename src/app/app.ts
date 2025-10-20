@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NotificationPopUpService } from './core/api/services/notificationPopuUpService';
 import { CommonModule } from '@angular/common';
@@ -12,9 +12,5 @@ import { CommonModule } from '@angular/common';
 export class App {
   protected title = 'fuhrpark-frontend';
 
-  constructor(readonly notificationPopUpService: NotificationPopUpService) {}
-
-  confirmnotification() {
-    this.notificationPopUpService.closePopUp();
-  }
+  protected notificationPopUpService = inject(NotificationPopUpService);
 }

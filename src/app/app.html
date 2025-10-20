@@ -1,11 +1,49 @@
-<router-outlet />
+<router-outlet></router-outlet>
 
 @if(notificationPopUpService.message$ | async; as message){
 <div class="popup-overlay">
   <div class="popup-content">
-    {{ message }}
-    <button (click)="confirmnotification()">OK</button>
+    <p>{{ message }}</p>
+    <button
+      class="rounded-xl bg-green-500 border-2 border-black w-[50px]"
+      (click)="this.notificationPopUpService.closePopUp()"
+    >
+      OK
+    </button>
   </div>
 </div>
 
+} @if (notificationPopUpService.askToCreateUser()) {
+<div class="popup-overlay">
+  <div class="popup-content">
+    <div class="flex items-center">
+      <p>The Acronym &nbsp;</p>
+      <p class="text-2xl text-orange-500">
+        {{ notificationPopUpService.askToCreateUser() }}
+      </p>
+      <p>&nbsp; dosnt exist yet.</p>
+    </div>
+    <div class="flex items-center">
+      <p>Create &nbsp;</p>
+      <p class="text-2xl text-orange-500">
+        {{ notificationPopUpService.askToCreateUser() }}
+      </p>
+      <p>&nbsp; as new User?</p>
+    </div>
+    <div class="flex justify-around w-[150px]">
+      <button
+        class="rounded-xl bg-red-500 border-2 border-black w-[50px]"
+        (click)="this.notificationPopUpService.closeCreateUserWindow()"
+      >
+        No
+      </button>
+      <button
+        class="rounded-xl bg-green-500 border-2 border-black w-[50px]"
+        (click)="this.notificationPopUpService.createUser()"
+      >
+        Yes
+      </button>
+    </div>
+  </div>
+</div>
 }

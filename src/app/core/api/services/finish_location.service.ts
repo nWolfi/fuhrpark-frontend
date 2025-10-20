@@ -23,7 +23,7 @@ export class FinishLocationService {
         createStartLocationDto.street)
     ) {
       return this.apiAdapter.post<FinishLocation>(
-        API_ROUTES.START_LOCATION,
+        API_ROUTES.FINISH_LOCATION,
         createStartLocationDto
       );
     } else {
